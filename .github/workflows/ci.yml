@@ -24,6 +24,17 @@ jobs:
       - name: Integration tests
         run: bash tests/integration.sh
 
+      - name: Publish Docker image
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/student-crud')
+        env:
+          TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login -u matinhajipour --password-stdin
+          docker tag sis-app:local matinhajipour/sis-project-app:v1.0
+          docker tag sis-app:local matinhajipour/sis-project-app:latest
+          docker push matinhajipour/sis-project-app:v1.0
+          docker push matinhajipour/sis-project-app:latest
+
       - name: Cleanup
         if: always()
         run: bash scripts/reset.sh
