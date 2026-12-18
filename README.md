@@ -29,7 +29,7 @@ GitHub Actions builds the Docker image and executes the tests.
 
 ## Docker Hub
 
-Public image link: **replace this line with the actual verified Docker Hub repository URL after publication**.
+Public image link: https://hub.docker.com/r/matinhajipour/sis-project-app
 
 Tags: `v1.0` and `latest`.
 
