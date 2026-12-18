@@ -1,0 +1,29 @@
+name: SIS CI
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check scripts
+        run: |
+          sudo apt-get install -y shellcheck
+          shellcheck scripts/*.sh
+
+      - name: Start containers
+        run: |
+          cp .env.example .env
+          bash scripts/start.sh
+
+      - name: Unit tests
+        run: docker exec sis-app ctest --test-dir /app/build --output-on-failure
+
+      - name: Integration tests
+        run: bash tests/integration.sh
+
+      - name: Cleanup
+        if: always()
+        run: bash scripts/reset.sh
